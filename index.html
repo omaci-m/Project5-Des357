@@ -6,7 +6,7 @@
   <script src="https://raw.githack.com/AR-js-org/AR.js/3.4.5/aframe/build/aframe-ar.js"></script>
 
   <script>
-    // Creates individual animated letters
+    // Custom animated text component
     AFRAME.registerComponent('ripple-text', {
       schema: {
         value: {type: 'string'},
@@ -37,8 +37,9 @@
           let width = widths[i];
           let center = x + width / 2;
 
-          // Dark shadow letter
+          // Shadow letter
           let shadow = document.createElement('a-entity');
+
           shadow.setAttribute('text', {
             value: char,
             align: 'center',
@@ -56,7 +57,7 @@
           shadow.setAttribute('scale', '2 2 2');
           container.appendChild(shadow);
 
-          // Main green letter
+          // Main letter
           let letter = document.createElement('a-entity');
 
           letter.setAttribute('text', {
@@ -75,7 +76,7 @@
 
           letter.setAttribute('scale', '2 2 2');
 
-          // 1. Individual letter wave
+          // Individual letter wave
           letter.setAttribute('animation__wave', {
             property: 'position',
             from: {x: center, y: 0, z: 0},
@@ -87,7 +88,7 @@
             easing: 'easeInOutSine'
           });
 
-          // 2. Wobbling and bending letters
+          // Letter wobble
           letter.setAttribute('animation__bend', {
             property: 'rotation',
             from: '0 0 -10',
@@ -99,7 +100,7 @@
             easing: 'easeInOutSine'
           });
 
-          // 3. Liquid / melting stretch effect
+          // Letter stretching
           letter.setAttribute('animation__melt', {
             property: 'scale',
             from: '2 2 2',
@@ -117,6 +118,60 @@
         });
       }
     });
+
+    // Custom component for separating words
+    AFRAME.registerComponent('separate-words', {
+      init: function () {
+        const text = this.el.getAttribute('ripple-text').value;
+        const words = text.split(' ');
+        const container = this.el;
+
+        container.removeAttribute('ripple-text');
+
+        const wordEntities = [];
+        const wordWidth = 0.65;
+
+        words.forEach((word, i) => {
+          const entity = document.createElement('a-entity');
+
+          entity.setAttribute('text', {
+            value: word,
+            align: 'center',
+            color: '#00FF88',
+            width: 5,
+            side: 'double'
+          });
+
+          entity.setAttribute('scale', '2 2 2');
+          entity.setAttribute('position', {
+            x: (i - (words.length - 1) / 2) * wordWidth,
+            y: 0,
+            z: 0
+          });
+
+          entity.setAttribute('animation__spread', {
+            property: 'position',
+            from: {
+              x: (i - (words.length - 1) / 2) * wordWidth,
+              y: 0,
+              z: 0
+            },
+            to: {
+              x: (i - (words.length - 1) / 2) * wordWidth * 2,
+              y: 0,
+              z: 0
+            },
+            dir: 'alternate',
+            loop: true,
+            dur: 1500,
+            easing: 'easeInOutSine'
+          });
+
+          container.appendChild(entity);
+          wordEntities.push(entity);
+        });
+      }
+    });
   </script>
 </head>
 
@@ -124,93 +179,115 @@
 
 <a-scene embedded arjs>
 
-  <!-- MARKER 1 -->
+  <!-- MARKER 1: SPINNING -->
   <a-marker type="pattern" url="assets/pattern-icon 1.patt">
+
     <a-entity position="0 0.5 0"
-      animation__hop="property: position; from: 0 0.5 0; to: 0 1.2 0; dir: alternate; loop: true; dur: 1200; easing: easeInOutSine"
       animation__spin="property: rotation; to: 0 360 0; loop: true; dur: 3000; easing: linear">
+
       <a-entity rotation="-90 0 0"
         ripple-text="value: Takes out Telescope">
       </a-entity>
+
     </a-entity>
   </a-marker>
 
-  <!-- MARKER 2 -->
+
+  <!-- MARKER 2: JUMPING -->
   <a-marker type="pattern" url="assets/pattern-icon 2.patt">
+
     <a-entity position="0 0.5 0"
-      animation__hop="property: position; from: 0 0.5 0; to: 0 1.2 0; dir: alternate; loop: true; dur: 1200; easing: easeInOutSine"
-      animation__spin="property: rotation; to: 0 360 0; loop: true; dur: 3000; easing: linear">
+      animation__jump="property: position; from: 0 0.5 0; to: 0 1.5 0; dir: alternate; loop: true; dur: 700; easing: easeOutQuad">
+
       <a-entity rotation="-90 0 0"
         ripple-text="value: Looks Through Telescope">
       </a-entity>
+
     </a-entity>
   </a-marker>
 
-  <!-- MARKER 3 -->
+
+  <!-- MARKER 3: MOVING LEFT AND RIGHT -->
   <a-marker type="pattern" url="assets/pattern-icon 3.patt">
+
     <a-entity position="0 0.5 0"
-      animation__hop="property: position; from: 0 0.5 0; to: 0 1.2 0; dir: alternate; loop: true; dur: 1200; easing: easeInOutSine"
-      animation__spin="property: rotation; to: 0 360 0; loop: true; dur: 3000; easing: linear">
+      animation__move="property: position; from: -0.8 0.5 0; to: 0.8 0.5 0; dir: alternate; loop: true; dur: 1500; easing: easeInOutSine">
+
       <a-entity rotation="-90 0 0"
         ripple-text="value: Finding A House">
       </a-entity>
+
     </a-entity>
   </a-marker>
 
-  <!-- MARKER 4 -->
+
+  <!-- MARKER 4: SEPARATING WORDS -->
   <a-marker type="pattern" url="assets/pattern-icon 4.patt">
-    <a-entity position="0 0.5 0"
-      animation__hop="property: position; from: 0 0.5 0; to: 0 1.2 0; dir: alternate; loop: true; dur: 1200; easing: easeInOutSine"
-      animation__spin="property: rotation; to: 0 360 0; loop: true; dur: 3000; easing: linear">
-      <a-entity rotation="-90 0 0"
-        ripple-text="value: Takes out TNT">
-      </a-entity>
+
+    <a-entity position="0 0.5 0" rotation="-90 0 0"
+      separate-words="">
+
+      <a-entity ripple-text="value: Takes out TNT"></a-entity>
+
     </a-entity>
   </a-marker>
 
-  <!-- MARKER 5 -->
+
+  <!-- MARKER 5: WOBBLING -->
   <a-marker type="pattern" url="assets/pattern-icon 5.patt">
+
     <a-entity position="0 0.5 0"
-      animation__hop="property: position; from: 0 0.5 0; to: 0 1.2 0; dir: alternate; loop: true; dur: 1200; easing: easeInOutSine"
-      animation__spin="property: rotation; to: 0 360 0; loop: true; dur: 3000; easing: linear">
+      animation__wobble="property: rotation; from: 0 0 -20; to: 0 0 20; dir: alternate; loop: true; dur: 800; easing: easeInOutSine">
+
       <a-entity rotation="-90 0 0"
         ripple-text="value: Places TNT">
       </a-entity>
+
     </a-entity>
   </a-marker>
 
-  <!-- MARKER 6 -->
+
+  <!-- MARKER 6: GROWING AND SHRINKING -->
   <a-marker type="pattern" url="assets/pattern-icon 6.patt">
+
     <a-entity position="0 0.5 0"
-      animation__hop="property: position; from: 0 0.5 0; to: 0 1.2 0; dir: alternate; loop: true; dur: 1200; easing: easeInOutSine"
-      animation__spin="property: rotation; to: 0 360 0; loop: true; dur: 3000; easing: linear">
+      animation__grow="property: scale; from: 1 1 1; to: 2 2 2; dir: alternate; loop: true; dur: 1000; easing: easeInOutSine">
+
       <a-entity rotation="-90 0 0"
         ripple-text="value: Run Away!">
       </a-entity>
+
     </a-entity>
   </a-marker>
 
-  <!-- MARKER 7 -->
+
+  <!-- MARKER 7: WAVE -->
   <a-marker type="pattern" url="assets/pattern-icon 7.patt">
+
     <a-entity position="0 0.5 0"
-      animation__hop="property: position; from: 0 0.5 0; to: 0 1.2 0; dir: alternate; loop: true; dur: 1200; easing: easeInOutSine"
-      animation__spin="property: rotation; to: 0 360 0; loop: true; dur: 3000; easing: linear">
+      animation__wave="property: position; from: 0 0.5 0; to: 0 0.8 0; dir: alternate; loop: true; dur: 1000; easing: easeInOutSine">
+
       <a-entity rotation="-90 0 0"
         ripple-text="value: Cloud of Dust">
       </a-entity>
+
     </a-entity>
   </a-marker>
 
-  <!-- MARKER 8 -->
+
+  <!-- MARKER 8: FLIPPING -->
   <a-marker type="pattern" url="assets/pattern-icon 8.patt">
+
     <a-entity position="0 0.5 0"
-      animation__hop="property: position; from: 0 0.5 0; to: 0 1.2 0; dir: alternate; loop: true; dur: 1200; easing: easeInOutSine"
-      animation__spin="property: rotation; to: 0 360 0; loop: true; dur: 3000; easing: linear">
+      animation__flip="property: rotation; from: 0 0 0; to: 0 360 0; dir: alternate; loop: true; dur: 1800; easing: easeInOutSine">
+
       <a-entity rotation="-90 0 0"
         ripple-text="value: Looks back at the House">
       </a-entity>
+
     </a-entity>
   </a-marker>
+
 
   <a-entity camera></a-entity>
 
