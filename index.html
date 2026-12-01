@@ -1,292 +1,300 @@
+
 <!doctype html>
 <html>
   <head>
     <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
     <script src="https://raw.githack.com/AR-js-org/AR.js/3.4.5/aframe/build/aframe-ar.js"></script>
   </head>
+
   <body style="margin: 0px; overflow: hidden;">
+
     <a-scene embedded arjs>
-      
-      <!-- Your custom marker -->
+
+      <!-- MARKER 1: SPINNING -->
       <a-marker type="pattern" url="assets/pattern-icon 1.patt">
-        
-        <!-- Parent Entity: Handles the spinning spin (Y-axis) and the hopping motion -->
+
         <a-entity position="0 0.5 0"
-                  animation__hop="property: position; from: 0 0.5 0; to: 0 1.2 0; dir: alternate; loop: true; dur: 1200; easing: easeInOutSine"
-                  animation__spin="property: rotation; to: 0 360 0; loop: true; dur: 3000; easing: linear">
-          
-          <!-- Child Entity: Tilts the text flat so it rotates horizontally like a rotor blade -->
+                  animation="property: rotation;
+                             to: 0 360 0;
+                             loop: true;
+                             dur: 3000;
+                             easing: linear">
+
           <a-entity rotation="-90 0 0">
-            
-            <!-- Main Text -->
-            <a-text value="Takes out Telescope" 
-                    align="center" 
-                    color="#00FF88" 
+
+            <a-text value="Takes out Telescope"
+                    align="center"
+                    color="#00FF88"
                     scale="1 1 1"
                     side="double">
             </a-text>
 
-            <!-- Shadow Text Layer for 3D depth -->
-            <a-text value="Takes Out Telescope" 
-                    align="center" 
-                    color="#003311" 
+            <a-text value="Takes out Telescope"
+                    align="center"
+                    color="#003311"
                     position="0 0 -0.05"
                     scale="1 1 1"
                     side="double">
             </a-text>
 
           </a-entity>
-          
         </a-entity>
-      
       </a-marker>
-      <!-- Your custom marker ends here -->
 
-      <!-- Your custom marker -->
+
+      <!-- MARKER 2: JUMPING -->
       <a-marker type="pattern" url="assets/pattern-icon 2.patt">
-        
-        <!-- Parent Entity: Handles the spinning spin (Y-axis) and the hopping motion -->
+
         <a-entity position="0 0.5 0"
-                  animation__hop="property: position; from: 0 0.5 0; to: 0 1.2 0; dir: alternate; loop: true; dur: 1200; easing: easeInOutSine"
-                  animation__spin="property: rotation; to: 0 360 0; loop: true; dur: 3000; easing: linear">
-          
-          <!-- Child Entity: Tilts the text flat so it rotates horizontally like a rotor blade -->
+                  animation="property: position;
+                             from: 0 0.5 0;
+                             to: 0 1.2 0;
+                             dir: alternate;
+                             loop: true;
+                             dur: 700;
+                             easing: easeInOutSine">
+
           <a-entity rotation="-90 0 0">
-            
-            <!-- Main Text -->
-            <a-text value="Looks Through Telescope" 
-                    align="center" 
-                    color="#00FF88" 
+
+            <a-text value="Looks Through Telescope"
+                    align="center"
+                    color="#00FF88"
                     scale="1 1 1"
                     side="double">
             </a-text>
 
-            <!-- Shadow Text Layer for 3D depth -->
-            <a-text value="Looks Through Telescope" 
-                    align="center" 
-                    color="#003311" 
+            <a-text value="Looks Through Telescope"
+                    align="center"
+                    color="#003311"
                     position="0 0 -0.05"
                     scale="1 1 1"
                     side="double">
             </a-text>
 
           </a-entity>
-          
         </a-entity>
-
       </a-marker>
-      <!-- Your custom marker ends here -->
 
-      <!-- Your custom marker -->
+
+      <!-- MARKER 3: MOVING LEFT AND RIGHT -->
       <a-marker type="pattern" url="assets/pattern-icon 3.patt">
-        
-        <!-- Parent Entity: Handles the spinning spin (Y-axis) and the hopping motion -->
+
         <a-entity position="0 0.5 0"
-                  animation__hop="property: position; from: 0 0.5 0; to: 0 1.2 0; dir: alternate; loop: true; dur: 1200; easing: easeInOutSine"
-                  animation__spin="property: rotation; to: 0 360 0; loop: true; dur: 3000; easing: linear">
-          
-          <!-- Child Entity: Tilts the text flat so it rotates horizontally like a rotor blade -->
+                  animation="property: position;
+                             from: -0.5 0.5 0;
+                             to: 0.5 0.5 0;
+                             dir: alternate;
+                             loop: true;
+                             dur: 1200;
+                             easing: easeInOutSine">
+
           <a-entity rotation="-90 0 0">
-            
-            <!-- Main Text -->
-            <a-text value="Finding A House" 
-                    align="center" 
-                    color="#00FF88" 
+
+            <a-text value="Finding A House"
+                    align="center"
+                    color="#00FF88"
                     scale="1 1 1"
                     side="double">
             </a-text>
 
-            <!-- Shadow Text Layer for 3D depth -->
-            <a-text value="Finding A House" 
-                    align="center" 
-                    color="#003311" 
+            <a-text value="Finding A House"
+                    align="center"
+                    color="#003311"
                     position="0 0 -0.05"
                     scale="1 1 1"
                     side="double">
             </a-text>
 
           </a-entity>
-          
         </a-entity>
-
       </a-marker>
-      <!-- Your custom marker ends here -->
 
-      <!-- Your custom marker -->
+
+      <!-- MARKER 4: WORDS SEPARATING -->
       <a-marker type="pattern" url="assets/pattern-icon 4.patt">
-        
-        <!-- Parent Entity: Handles the spinning spin (Y-axis) and the hopping motion -->
-        <a-entity position="0 0.5 0"
-                  animation__hop="property: position; from: 0 0.5 0; to: 0 1.2 0; dir: alternate; loop: true; dur: 1200; easing: easeInOutSine"
-                  animation__spin="property: rotation; to: 0 360 0; loop: true; dur: 3000; easing: linear">
-          
-          <!-- Child Entity: Tilts the text flat so it rotates horizontally like a rotor blade -->
-          <a-entity rotation="-90 0 0">
-            
-            <!-- Main Text -->
-            <a-text value="Takes out TNT" 
-                    align="center" 
-                    color="#00FF88" 
-                    scale="1 1 1"
-                    side="double">
-            </a-text>
 
-            <!-- Shadow Text Layer for 3D depth -->
-            <a-text value="Takes out TNT" 
-                    align="center" 
-                    color="#003311" 
-                    position="0 0 -0.05"
+        <a-entity rotation="-90 0 0">
+
+          <!-- First text layer -->
+          <a-entity position="0 0.5 0"
+                    animation="property: position;
+                               from: 0 0.5 0;
+                               to: -0.6 0.5 0;
+                               dir: alternate;
+                               loop: true;
+                               dur: 1200;
+                               easing: easeInOutSine">
+
+            <a-text value="Takes out TNT"
+                    align="center"
+                    color="#00FF88"
                     scale="1 1 1"
                     side="double">
             </a-text>
 
           </a-entity>
-          
+
+          <!-- Shadow layer -->
+          <a-entity position="0 0.5 -0.05"
+                    animation="property: position;
+                               from: 0 0.5 -0.05;
+                               to: -0.6 0.5 -0.05;
+                               dir: alternate;
+                               loop: true;
+                               dur: 1200;
+                               easing: easeInOutSine">
+
+            <a-text value="Takes out TNT"
+                    align="center"
+                    color="#003311"
+                    scale="1 1 1"
+                    side="double">
+            </a-text>
+
+          </a-entity>
+
         </a-entity>
-
       </a-marker>
-      <!-- Your custom marker ends here -->
 
-      <!-- Your custom marker -->
+
+      <!-- MARKER 5: POPPING IN AND OUT -->
       <a-marker type="pattern" url="assets/pattern-icon 5.patt">
-        
-        <!-- Parent Entity: Handles the spinning spin (Y-axis) and the hopping motion -->
+
         <a-entity position="0 0.5 0"
-                  animation__hop="property: position; from: 0 0.5 0; to: 0 1.2 0; dir: alternate; loop: true; dur: 1200; easing: easeInOutSine"
-                  animation__spin="property: rotation; to: 0 360 0; loop: true; dur: 3000; easing: linear">
-          
-          <!-- Child Entity: Tilts the text flat so it rotates horizontally like a rotor blade -->
+                  animation="property: scale;
+                             from: 0.7 0.7 0.7;
+                             to: 1.3 1.3 1.3;
+                             dir: alternate;
+                             loop: true;
+                             dur: 900;
+                             easing: easeInOutSine">
+
           <a-entity rotation="-90 0 0">
-            
-            <!-- Main Text -->
-            <a-text value="Places TNT" 
-                    align="center" 
-                    color="#00FF88" 
+
+            <a-text value="Places TNT"
+                    align="center"
+                    color="#00FF88"
                     scale="1 1 1"
                     side="double">
             </a-text>
 
-            <!-- Shadow Text Layer for 3D depth -->
-            <a-text value="Places TNT" 
-                    align="center" 
-                    color="#003311" 
+            <a-text value="Places TNT"
+                    align="center"
+                    color="#003311"
                     position="0 0 -0.05"
                     scale="1 1 1"
                     side="double">
             </a-text>
 
           </a-entity>
-          
         </a-entity>
-
       </a-marker>
-      <!-- Your custom marker ends here -->
 
-      <!-- Your custom marker -->
+
+      <!-- MARKER 6: SHAKING -->
       <a-marker type="pattern" url="assets/pattern-icon 6.patt">
-        
-        <!-- Parent Entity: Handles the spinning spin (Y-axis) and the hopping motion -->
+
         <a-entity position="0 0.5 0"
-                  animation__hop="property: position; from: 0 0.5 0; to: 0 1.2 0; dir: alternate; loop: true; dur: 1200; easing: easeInOutSine"
-                  animation__spin="property: rotation; to: 0 360 0; loop: true; dur: 3000; easing: linear">
-          
-          <!-- Child Entity: Tilts the text flat so it rotates horizontally like a rotor blade -->
+                  animation="property: rotation;
+                             from: 0 0 -8;
+                             to: 0 0 8;
+                             dir: alternate;
+                             loop: true;
+                             dur: 120;
+                             easing: easeInOutSine">
+
           <a-entity rotation="-90 0 0">
-            
-            <!-- Main Text -->
-            <a-text value="Run Away!" 
-                    align="center" 
-                    color="#00FF88" 
+
+            <a-text value="Run Away!"
+                    align="center"
+                    color="#00FF88"
                     scale="1 1 1"
                     side="double">
             </a-text>
 
-            <!-- Shadow Text Layer for 3D depth -->
-            <a-text value="Run Away!" 
-                    align="center" 
-                    color="#003311" 
+            <a-text value="Run Away!"
+                    align="center"
+                    color="#003311"
                     position="0 0 -0.05"
                     scale="1 1 1"
                     side="double">
             </a-text>
 
           </a-entity>
-          
         </a-entity>
-
       </a-marker>
-      <!-- Your custom marker ends here -->
 
-      <!-- Your custom marker -->
+
+      <!-- MARKER 7: FLOATING -->
       <a-marker type="pattern" url="assets/pattern-icon 7.patt">
-        
-        <!-- Parent Entity: Handles the spinning spin (Y-axis) and the hopping motion -->
+
         <a-entity position="0 0.5 0"
-                  animation__hop="property: position; from: 0 0.5 0; to: 0 1.2 0; dir: alternate; loop: true; dur: 1200; easing: easeInOutSine"
-                  animation__spin="property: rotation; to: 0 360 0; loop: true; dur: 3000; easing: linear">
-          
-          <!-- Child Entity: Tilts the text flat so it rotates horizontally like a rotor blade -->
+                  animation="property: position;
+                             from: 0 0.5 0;
+                             to: 0 0.85 0;
+                             dir: alternate;
+                             loop: true;
+                             dur: 2200;
+                             easing: easeInOutSine">
+
           <a-entity rotation="-90 0 0">
-            
-            <!-- Main Text -->
-            <a-text value="Cloud of Dust" 
-                    align="center" 
-                    color="#00FF88" 
+
+            <a-text value="Cloud of Dust"
+                    align="center"
+                    color="#00FF88"
                     scale="1 1 1"
                     side="double">
             </a-text>
 
-            <!-- Shadow Text Layer for 3D depth -->
-            <a-text value="Cloud of Dust" 
-                    align="center" 
-                    color="#003311" 
+            <a-text value="Cloud of Dust"
+                    align="center"
+                    color="#003311"
                     position="0 0 -0.05"
                     scale="1 1 1"
                     side="double">
             </a-text>
 
           </a-entity>
-          
         </a-entity>
-
       </a-marker>
-      <!-- Your custom marker ends here -->
 
-      <!-- Your custom marker -->
+
+      <!-- MARKER 8: FLIPPING -->
       <a-marker type="pattern" url="assets/pattern-icon 8.patt">
-        
-        <!-- Parent Entity: Handles the spinning spin (Y-axis) and the hopping motion -->
+
         <a-entity position="0 0.5 0"
-                  animation__hop="property: position; from: 0 0.5 0; to: 0 1.2 0; dir: alternate; loop: true; dur: 1200; easing: easeInOutSine"
-                  animation__spin="property: rotation; to: 0 360 0; loop: true; dur: 3000; easing: linear">
-          
-          <!-- Child Entity: Tilts the text flat so it rotates horizontally like a rotor blade -->
+                  animation="property: rotation;
+                             from: 0 0 0;
+                             to: 360 0 0;
+                             loop: true;
+                             dur: 1800;
+                             easing: easeInOutSine">
+
           <a-entity rotation="-90 0 0">
-            
-            <!-- Main Text -->
-            <a-text value="Looks back at the House" 
-                    align="center" 
-                    color="#00FF88" 
+
+            <a-text value="Looks back at the House"
+                    align="center"
+                    color="#00FF88"
                     scale="1 1 1"
                     side="double">
             </a-text>
 
-            <!-- Shadow Text Layer for 3D depth -->
-            <a-text value="Looks back at the House" 
-                    align="center" 
-                    color="#003311" 
+            <a-text value="Looks back at the House"
+                    align="center"
+                    color="#003311"
                     position="0 0 -0.05"
                     scale="1 1 1"
                     side="double">
             </a-text>
 
           </a-entity>
-          
         </a-entity>
-
       </a-marker>
-      <!-- Your custom marker ends here -->
+
+
+      <!-- CAMERA -->
       <a-entity camera></a-entity>
+
     </a-scene>
   </body>
 </html>
